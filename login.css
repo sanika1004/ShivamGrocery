@@ -1,0 +1,270 @@
+/* ============================
+   LOGIN / FORGOT PASSWORD CSS
+   ============================ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+  background: #F5E6D3;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* ====== LEFT PANEL ====== */
+.left-panel {
+  flex: 1;
+  background: url('images/groceries-bg.jpg') no-repeat center/cover;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(74, 44, 20, 0.92) 0%, rgba(107, 58, 31, 0.88) 100%);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 40px;
+  gap: 16px;
+}
+
+.overlay h1 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.overlay h1 span {
+  color: #D4A017;
+}
+
+.overlay p {
+  font-size: 16px;
+  opacity: 0.8;
+  max-width: 280px;
+  line-height: 1.6;
+}
+
+.overlay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212, 160, 23, 0.2);
+  border: 1px solid rgba(212, 160, 23, 0.4);
+  color: #D4A017;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* ====== RIGHT PANEL ====== */
+.right-panel {
+  flex: 1;
+  background: #F5E6D3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+/* ====== LOGIN / SIGNUP BOX ====== */
+.login-box,
+.signup-box {
+  background: #fff;
+  padding: 40px 36px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 50px rgba(92, 58, 33, 0.18);
+  border: 1px solid rgba(212, 160, 23, 0.1);
+}
+
+.login-box h2,
+.signup-box h2 {
+  text-align: center;
+  color: #4A2C14;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.login-box .subtitle,
+.signup-box .subtitle {
+  text-align: center;
+  color: #8B5E3C;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* Logo in form */
+.form-logo {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: #4A2C14;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.form-logo span {
+  color: #D4A017;
+}
+
+/* Input group label */
+.input-group {
+  position: relative;
+  margin: 14px 0;
+}
+
+.input-group i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8B5E3C;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* ====== INPUTS ====== */
+.login-box input,
+.signup-box input,
+.signup-box textarea,
+.login-box textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1.5px solid #e0c9b0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #3d2410;
+  background: #fffdf8;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.login-box input:focus,
+.signup-box input:focus,
+.signup-box textarea:focus {
+  border-color: #D4A017;
+  box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.15);
+  background: #fff;
+}
+
+.login-box input::placeholder,
+.signup-box input::placeholder,
+.signup-box textarea::placeholder {
+  color: #bbb;
+}
+
+.signup-box textarea {
+  height: 80px;
+  resize: vertical;
+}
+
+/* ====== BUTTON ====== */
+.login-box button,
+.signup-box button {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #8B5E3C, #6B3A1F);
+  border: none;
+  color: white;
+  border-radius: 50px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 6px;
+  box-shadow: 0 4px 14px rgba(92, 58, 33, 0.3);
+}
+
+.login-box button:hover,
+.signup-box button:hover {
+  background: linear-gradient(135deg, #6B3A1F, #4A2C14);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(92, 58, 33, 0.4);
+}
+
+/* ====== LINKS ====== */
+.signup-link,
+.login-link,
+.back-link {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #8B5E3C;
+}
+
+.forgot-link {
+  text-align: right;
+  margin-top: -4px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.forgot-link a,
+.signup-link a,
+.login-link a,
+.back-link a {
+  color: #D4A017;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.forgot-link a:hover,
+.signup-link a:hover,
+.login-link a:hover,
+.back-link a:hover {
+  color: #5C3A21;
+  text-decoration: underline;
+}
+
+/* ====== MESSAGES ====== */
+#errorMsg,
+#statusMsg {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 18px;
+  margin-top: 10px;
+  color: #c0392b;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: #ccc;
+  font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e8d5c0;
+}

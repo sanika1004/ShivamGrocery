@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2>Checkout</h2>
+
+    <!-- DELIVERY DETAILS -->
+    <div class="box">
+      <h3>Delivery Details</h3>
+
+      <div id="detailsView">
+        <p><b>Name:</b> <span id="dName">Not provided</span></p>
+        <p><b>Phone:</b> <span id="dPhone">Not provided</span></p>
+        <p><b>Pincode:</b> <span id="dPincode">Not provided</span></p>
+        <p><b>Address:</b> <span id="dAddress">Not provided</span></p>
+        <button onclick="editDetails()">Edit</button>
+      </div>
+
+      <div id="detailsEdit" style="display:none;">
+        <input type="text" id="nameInput" placeholder="Enter Name" required>
+        <input type="tel" id="phoneInput" placeholder="Enter Phone" required>
+        <input type="text" id="pincodeInput" placeholder="Enter Pincode (421201–421205)" maxlength="6" required>
+        <textarea id="addressInput" placeholder="Enter Address" required></textarea>
+        <p id="checkoutEditError" style="color:red; margin:4px 0; font-size:0.9em;"></p>
+        <button onclick="saveDetails()">Save</button>
+      </div>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="box">
+      <h3>Total Amount: ₹<span id="totalAmount">0</span></h3>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="box">
+      <h3>Select Payment Method</h3>
+
+      <label>
+        <input type="radio" name="payment" value="qr" checked>
+        Pay via QR Code
+      </label>
+
+      <label>
+        <input type="radio" name="payment" value="cod">
+        Cash on Delivery
+      </label>
+
+      <div id="qrSection">
+        <h4>Scan QR to Pay</h4>
+        <img src="images/qr-placeholder.png" class="qr" alt="QR Code">
+        <p>After payment click Confirm Order</p>
+      </div>
+    </div>
+
+    <button id="confirmOrder" class="confirm-btn">Confirm Order</button>
+
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+
+</html>

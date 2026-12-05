@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShivamGrocery – Fresh Groceries Delivered</title>
+  <meta name="description"
+    content="Shop fresh fruits, vegetables, dairy, bakery & more at ShivamGrocery. Best quality, fast delivery, great prices.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="homepage.css">
+</head>
+
+<body>
+
+  <header>
+    <!-- LOGO with SVG basket icon -->
+    <div class="logo">
+      <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="38" height="38">
+        <circle cx="32" cy="32" r="30" fill="#D4A017" />
+        <!-- basket body -->
+        <path d="M14 28h36l-4 18H18L14 28z" fill="white" opacity="0.95" />
+        <!-- basket weave lines -->
+        <line x1="24" y1="28" x2="22" y2="46" stroke="#D4A017" stroke-width="1.5" />
+        <line x1="32" y1="28" x2="32" y2="46" stroke="#D4A017" stroke-width="1.5" />
+        <line x1="40" y1="28" x2="42" y2="46" stroke="#D4A017" stroke-width="1.5" />
+        <line x1="14" y1="35" x2="50" y2="35" stroke="#D4A017" stroke-width="1.5" />
+        <line x1="15" y1="41" x2="49" y2="41" stroke="#D4A017" stroke-width="1.5" />
+        <!-- handle -->
+        <path d="M22 28 Q22 16 32 16 Q42 16 42 28" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" />
+        <!-- leaf/veg top -->
+        <circle cx="27" cy="23" r="3" fill="#4CAF50" />
+        <circle cx="37" cy="23" r="3" fill="#F44336" />
+      </svg>
+      <span class="logo-text">Shivam<em>Grocery</em></span>
+    </div>
+
+    <div class="search-wrapper">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input id="searchBar" class="search" type="text" placeholder="Search groceries...">
+    </div>
+
+    <div class="icons">
+      <a href="login.html" id="userIcon" title="Account">
+        <i class="fa-solid fa-circle-user"></i>
+        <span class="icon-label">Account</span>
+      </a>
+      <a href="cart.html" class="cart-link" title="Cart">
+        <i class="fa-solid fa-basket-shopping"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+        <span class="icon-label">Cart</span>
+      </a>
+    </div>
+
+  </header>
+
+  <!-- USER DROPDOWN -->
+  <div class="user-dropdown" id="userDropdown">
+    <p id="userName"></p>
+    <a href="orders.html">📦 My Orders</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="#" id="logoutBtn">🚪 Logout</a>
+  </div>
+
+  <div class="categories">
+    <div onclick="filterCategory('fruits')" class="cat-item">
+      <span class="cat-icon" style="background:#fff3e0">🥕</span>
+      <span>Fruits & Veggies</span>
+    </div>
+    <div onclick="filterCategory('dairy')" class="cat-item">
+      <span class="cat-icon" style="background:#e3f2fd">🥛</span>
+      <span>Dairy</span>
+    </div>
+    <div onclick="filterCategory('bakery')" class="cat-item">
+      <span class="cat-icon" style="background:#fce4ec">🍞</span>
+      <span>Bakery</span>
+    </div>
+    <div onclick="filterCategory('beverages')" class="cat-item">
+      <span class="cat-icon" style="background:#e8f5e9">☕</span>
+      <span>Beverages</span>
+    </div>
+    <div onclick="filterCategory('household')" class="cat-item">
+      <span class="cat-icon" style="background:#ede7f6">🏠</span>
+      <span>Household</span>
+    </div>
+    <div onclick="filterCategory('personal')" class="cat-item">
+      <span class="cat-icon" style="background:#fdf6e3">🧴</span>
+      <span>Personal Care</span>
+    </div>
+    <div onclick="filterCategory('staples')" class="cat-item">
+      <span class="cat-icon" style="background:#e0f7fa">🌾</span>
+      <span>Staples</span>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-content">
+      <span class="hero-badge"><i class="fa-solid fa-bolt"></i> Now Delivering in 30 min</span>
+      <h1>Fresh Groceries <br><span class="hero-accent">Delivered to You</span></h1>
+      <p>Best quality &nbsp;|&nbsp; Fast delivery &nbsp;|&nbsp; Great prices</p>
+      <a href="cart.html" class="hero-cta"><i class="fa-solid fa-basket-shopping"></i> Shop Now</a>
+    </div>
+  </div>
+
+  <!-- WHY US STRIP -->
+  <div class="features-strip">
+    <div class="feature">
+      <i class="fa-solid fa-truck-fast"></i>
+      <div>
+        <strong>Express Delivery</strong>
+        <span>In just 30 minutes</span>
+      </div>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-leaf"></i>
+      <div>
+        <strong>100% Fresh</strong>
+        <span>Farm-to-table quality</span>
+      </div>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-tag"></i>
+      <div>
+        <strong>Best Prices</strong>
+        <span>Daily deals & offers</span>
+      </div>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-shield-halved"></i>
+      <div>
+        <strong>Safe Payments</strong>
+        <span>100% secure checkout</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>Today's Deals</h2>
+  <div class="products">
+    <div class="card" data-name="tomato" data-category="fruits">
+      <img src="images/tomato.jpeg">
+      <p>Tomato</p>
+      <p>₹40</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="milk" data-category="dairy">
+      <img src="images/milk.jpeg">
+      <p>Milk</p>
+      <p>₹30</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="bread" data-category="bakery">
+      <img src="images/brownbread.jpg">
+      <p>Bread</p>
+      <p>₹50</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="apple" data-category="fruits">
+      <img src="images/apple.jpeg">
+      <p>Apple</p>
+      <p>₹120</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+  </div>
+
+  <h2>Best Sellers</h2>
+  <div class="products">
+    <div class="card" data-name="potato" data-category="fruits">
+      <img src="images/potato.jpeg">
+      <p>Potato</p>
+      <p>₹30</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="orange" data-category="fruits">
+      <img src="images/orange.jpeg">
+      <p>Orange</p>
+      <p>₹90</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="curd" data-category="dairy">
+      <img src="images/curd.jpeg">
+      <p>Curd</p>
+      <p>₹35</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="toast" data-category="bakery">
+      <img src="images/rusktoast.jpeg">
+      <p>Toast</p>
+      <p>₹60</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="products">
+    <div class="card" data-name="onion" data-category="fruits">
+      <img src="images/onion.jpeg">
+      <p>Onion</p>
+      <p>₹25</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="banana" data-category="fruits">
+      <img src="images/banana.jpeg">
+      <p>Banana</p>
+      <p>₹40</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="cheese" data-category="dairy">
+      <img src="images/cheese.jpeg">
+      <p>Cheese</p>
+      <p>₹90</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <div class="card" data-name="cake" data-category="bakery">
+      <img src="images/britcake.jpeg">
+      <p>Cake</p>
+      <p>₹150</p>
+      <button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- SEARCH RESULTS -->
+  <div class="products" id="searchResults" style="display:none"></div>
+
+  <!-- ALL PRODUCTS (HIDDEN MASTER LIST) -->
+  <div id="allProducts" style="display:none">
+
+    <!-- Beverages -->
+
+    <div class="card" data-name="juice" data-category="beverages"><img src="images/juice.jpeg">
+      <p>Juice</p>
+      <p>₹60</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="colddrink" data-category="beverages"><img src="images/colddrink.jpeg">
+      <p>Cold Drink</p>
+      <p>₹40</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <!-- Dairy -->
+    <div class="card" data-name="butter" data-category="dairy"><img src="images/butter.jpeg">
+      <p>Butter</p>
+      <p>₹60</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="paneer" data-category="dairy"><img src="images/paneer.jpeg">
+      <p>Paneer</p>
+      <p>₹95</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <!-- Bakery -->
+    <div class="card" data-name="chips" data-category="bakery"><img src="images/chips.jpeg">
+      <p>Chips</p>
+      <p>₹30</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="biscuit" data-category="bakery"><img src="images/biscuit.jpeg">
+      <p>Biscuit</p>
+      <p>₹25</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="burgerbun" data-category="bakery"><img src="images/burger3.jpeg">
+      <p>Burger Bun</p>
+      <p>₹40</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="milletbread" data-category="bakery"><img src="images/milletbread.jpeg">
+      <p>Millet Bread</p>
+      <p>₹55</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <!-- Household -->
+    <div class="card" data-name="detergent" data-category="household"><img src="images/detergent.jpeg">
+      <p>Detergent</p>
+      <p>₹110</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <!-- Personal Care -->
+    <div class="card" data-name="bodysoap" data-category="personal"><img src="images/bodysoap.jpeg">
+      <p>Body Soap</p>
+      <p>₹35</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="shampoo" data-category="personal"><img src="images/shampoo.jpeg">
+      <p>Shampoo</p>
+      <p>₹120</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="toothpaste" data-category="personal"><img src="images/toothpaste.jpeg">
+      <p>Toothpaste</p>
+      <p>₹75</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+    <!-- Staples -->
+    <div class="card" data-name="rice" data-category="staples"><img src="images/rice.jpeg">
+      <p>Rice</p>
+      <p>₹60/kg</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="wheat" data-category="staples"><img src="images/wheat.jpeg">
+      <p>Wheat</p>
+      <p>₹50/kg</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="poha" data-category="staples"><img src="images/poha.jpeg">
+      <p>Poha</p>
+      <p>₹40</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="sugar" data-category="staples"><img src="images/sugar.jpeg">
+      <p>Sugar</p>
+      <p>₹45</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+    <div class="card" data-name="salt" data-category="staples"><img src="images/salt.jpeg">
+      <p>Salt</p>
+      <p>₹20</p><button onclick="addToCart(this)">Add to Cart</button>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <!-- Logo & About -->
+      <div class="footer-section">
+        <h2 class="footer-logo">Shivam<span>Grocery</span></h2>
+        <p>Your one-stop destination for fresh groceries, daily essentials, and amazing deals.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
+          <li><a href="#"><i class="fa fa-th-large"></i> Categories</a></li>
+          <li><a href="cart.html"><i class="fa fa-shopping-cart"></i> Cart</a></li>
+          <li><a href="orders.html"><i class="fa fa-truck"></i> Orders</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Support -->
+      <div class="footer-section">
+        <h3>Customer Support</h3>
+        <ul>
+          <li><a href="#"><i class="fa fa-question-circle"></i> Help Center</a></li>
+
+          <li><a href="#"><i class="fa fa-file-text"></i> Terms & Conditions</a></li>
+          <li><a href="#"><i class="fa fa-lock"></i> Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fa fa-map-marker"></i> Mumbai, India</p>
+        <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fa fa-envelope"></i> support@shivamgrocery.com</p>
+
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Shivam Grocery. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+  <script src="hp.js"></script>
+  <script>
+    // Update cart badge count
+    function updateCartBadge() {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const total = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+      const badge = document.getElementById('cartBadge');
+      if (badge) {
+        badge.textContent = total;
+        badge.style.display = total > 0 ? 'flex' : 'none';
+      }
+    }
+    updateCartBadge();
+    window.addEventListener('storage', updateCartBadge);
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+/* Signup uses same base styles as login */
+@import url('login.css');
+
+/* Extra specifics for signup */
+.signup-box {
+  max-width: 400px;
+}
